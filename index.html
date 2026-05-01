@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Domácí Vinotéka | Vinotéka & degustační bar | Praha 5</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8b3c2c;
+            --primary-light: #b55a46;
+            --primary-glow: rgba(139, 60, 44, 0.4);
+            --dark-bg: #110d0b;
+            --card-bg: rgba(30, 24, 20, 0.75);
+            --text-light: #f5ede6;
+            --text-muted: #ccb9ab;
+            --glass-border: rgba(139, 60, 44, 0.35);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 30% 20%, #2a1c17, #0a0705);
+        }
+
+        .bg-animation::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, rgba(139, 60, 44, 0.04) 0px, rgba(139, 60, 44, 0.04) 2px, transparent 2px, transparent 12px);
+            pointer-events: none;
+        }
+
+        /* floating particles - wine drops */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(181, 90, 70, 0.15);
+            border-radius: 50%;
+            width: 6px;
+            height: 6px;
+            animation: floatWine 16s infinite ease-in-out;
+        }
+
+        @keyframes floatWine {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.5;
+            }
+            80% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f1814;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 36px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 22px;
+            }
+        }
+
+        h1, h2, h3 {
+            font-family: 'Georgia', 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--primary);
+            padding-left: 1.2rem;
+        }
+
+        @media (max-width: 680px) {
+            h2 {
+                font-size: 2rem;
+                border-left-width: 4px;
+                padding-left: 0.9rem;
+            }
+        }
+
+        /* language bar */
+        .lang-bar {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            z-index: 1100;
+            background: rgba(18, 14, 11, 0.85);
+            backdrop-filter: blur(14px);
+            border-radius: 60px;
+            padding: 6px 18px;
+            display: flex;
+            gap: 10px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            font-family: inherit;
+            cursor: pointer;
+            color: var(--text-muted);
+            padding: 5px 10px;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: #0f0b08;
+            box-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: rgba(139, 60, 44, 0.35);
+            color: #fff;
+        }
+
+        /* hero section with mega animation */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .hero-inner {
+            max-width: 1000px;
+            padding: 2rem;
+            animation: heroReveal 1.3s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
+        }
+
+        @keyframes heroReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(40px);
+                filter: blur(6px);
+            }
+            50% {
+                opacity: 0.9;
+                filter: blur(0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff4ec, #e8bc9f, #e17f5a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #e2c2a8;
+            margin-bottom: 1.8rem;
+            border-top: 1px dashed var(--glass-border);
+            display: inline-block;
+            padding-top: 0.6rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #130e0b;
+            font-weight: 700;
+            padding: 14px 40px;
+            border-radius: 80px;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.25s;
+            font-size: 1rem;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #d9795a;
+            transform: scale(1.02);
+            box-shadow: 0 10px 22px rgba(139, 60, 44, 0.5);
+        }
+
+        /* cards layout */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 2rem 1.8rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(139, 60, 44, 0.2);
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.5);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            background: rgba(45, 36, 30, 0.85);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: #e68b68;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .assort-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        .assort-list li {
+            margin: 0.65rem 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .assort-list li i {
+            font-size: 0.9rem;
+            width: 24px;
+            color: #e68b68;
+        }
+
+        /* map container */
+        .map-container {
+            border-radius: 32px;
+            overflow: hidden;
+            margin: 2.5rem 0 2rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 35px -10px black;
+        }
+        iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 0 2rem;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        section {
+            margin: 6rem 0;
+        }
+
+        /* preloader mega animation */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0705;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.9s ease, visibility 0.5s;
+        }
+        .preloader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .preloader-logo {
+            font-family: 'Georgia', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #f2e0d2;
+            letter-spacing: 5px;
+            animation: pulseWine 1.3s ease-in-out infinite;
+        }
+        @keyframes pulseWine {
+            0% { text-shadow: 0 0 0px var(--primary); opacity: 0.8; }
+            100% { text-shadow: 0 0 18px var(--primary), 0 0 6px #e17f5a; opacity: 1; }
+        }
+        .loader {
+            width: 150px;
+            height: 2px;
+            background: #2e241f;
+            border-radius: 4px;
+            margin-top: 25px;
+            overflow: hidden;
+        }
+        .loader::after {
+            content: '';
+            width: 45%;
+            height: 100%;
+            background: var(--primary);
+            display: block;
+            animation: loadingAnim 1s infinite;
+        }
+        @keyframes loadingAnim {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(220%); }
+        }
+
+        .badge {
+            background: rgba(139, 60, 44, 0.25);
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 500px) {
+            .lang-bar {
+                top: 16px;
+                right: 18px;
+                padding: 5px 12px;
+                gap: 6px;
+            }
+            .lang-btn {
+                font-size: 0.68rem;
+                padding: 3px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-animation"></div>
+<div class="particles" id="particlesContainer"></div>
+
+<!-- PRELOADER MEGA ANIMATION -->
+<div class="preloader" id="preloader">
+    <div class="preloader-logo">DOMÁCÍ VINOTÉKA</div>
+    <div class="loader"></div>
+    <div style="margin-top: 15px; font-size: 0.75rem; letter-spacing: 2px;">víno · delikatesy · domácí atmosféra</div>
+</div>
+
+<!-- LANGUAGE SWITCHER -->
+<div class="lang-bar">
+    <button class="lang-btn" data-lang="cs">ČESKY</button>
+    <button class="lang-btn" data-lang="en">ENGLISH</button>
+    <button class="lang-btn" data-lang="de">DEUTSCH</button>
+    <button class="lang-btn" data-lang="ru">РУССКИЙ</button>
+</div>
+
+<div class="container">
+    <!-- INTRO HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="badge" data-i18n="badge">🏡 rodinná vinotéka a bar</div>
+            <h1>DOMÁCÍ<br>VINOTÉKA</h1>
+            <div class="hero-sub" data-i18n="hero-tagline">Moravská a zahraniční vína · Degustace · Pravidelná ochutnávky</div>
+            <a href="#map-local" class="btn-primary" data-i18n="btn-visit">📍 NAVŠTÍVIT PROSTOR</a>
+            <div style="margin-top: 32px;" data-i18n="temp-msg">🍷 Otevřeno út–čt 14–22, pá–so 14–24 | Srdečné prostředí a skvělý výběr vín z malých vinařství</div>
+        </div>
+    </section>
+
+    <!-- VÝHODY / ADVANTAGES -->
+    <section data-aos="fade-up">
+        <h2 data-i18n="advantages-title">✨ Proč Domácí Vinotéka</h2>
+        <div class="grid-3">
+            <div class="card" data-aos="zoom-in" data-aos-delay="80">
+                <i class="fas fa-wine-bottle"></i>
+                <h3 data-i18n="adv-1-title">Unikátní výběr vín</h3>
+                <p data-i18n="adv-1-desc">Přes 150 vzorků z moravských a českých sklepů, ale také francouzské, italské a rakouské speciality. Důraz na malá rodinná vinařství a autentické příběhy.</p>
+            </div>
+            <div class="card" data-aos="zoom-in" data-aos-delay="180">
+                <i class="fas fa-home"></i>
+                <h3 data-i18n="adv-2-title">Domácí atmosféra</h3>
+                <p data-i18n="adv-2-desc">Pohodlné posezení ve vinotéce, která působí jako u vás doma. Vždy vlídné přijetí a profesionální poradenství s výběrem vína.</p>
+            </div>
+            <div class="card" data-aos="zoom-in" data-aos-delay="280">
+                <i class="fas fa-cheese"></i>
+                <h3 data-i18n="adv-3-title">Gurmánské zážitky</h3>
+                <p data-i18n="adv-3-desc">Pravidelné degustační večery, párování vín se sýry, tapas a sezónními delikatesami. Vytvoříme večer, na který nezapomenete.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLUŽBY / SERVICES -->
+    <section data-aos="fade-up">
+        <h2 data-i18n="services-title">🍇 Naše služby</h2>
+        <div class="grid-3">
+            <div class="card" data-aos="flip-left" data-aos-delay="100">
+                <i class="fas fa-chalkboard-user"></i>
+                <h3 data-i18n="service-1-title">Degustace & kurzy</h3>
+                <p data-i18n="service-1-desc">Individuální i skupinové degustace, tematické večery (např. Bordeaux vs Morava). Školy vína pro začátečníky i pokročilé.</p>
+            </div>
+            <div class="card" data-aos="flip-left" data-aos-delay="200">
+                <i class="fas fa-shopping-cart"></i>
+                <h3 data-i18n="service-2-title">Prodej & dárkové balení</h3>
+                <p data-i18n="service-2-desc">Možnost nákupu vína ihned k odběru nebo dárkové koše na míru. Odesíláme po celé ČR.</p>
+            </div>
+            <div class="card" data-aos="flip-left" data-aos-delay="300">
+                <i class="fas fa-glass-cheers"></i>
+                <h3 data-i18n="service-3-title">Firemní akce</h3>
+                <p data-i18n="service-3-desc">Prostory vinotéky lze pronajmout pro firemní afterparty, rauty a team building v duchu vína.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ASSORTMENT / SORTIMENT -->
+    <section data-aos="fade-up">
+        <h2 data-i18n="assort-title">📦 Sortiment Domácí Vinotéky</h2>
+        <div class="grid-3">
+            <div class="card">
+                <i class="fas fa-wine-bottle"></i>
+                <h3 data-i18n="assort-1-title">Vinařské regiony</h3>
+                <ul class="assort-list">
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-1-item1">Morava: Ryzlink, Veltlín, Frankovka</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-1-item2">Francie: Burgundsko, Bordeaux, Rhône</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-1-item3">Itálie & Španělsko: Barolo, Rioja, Chianti</span></li>
+                </ul>
+            </div>
+            <div class="card">
+                <i class="fas fa-prescription-bottle"></i>
+                <h3 data-i18n="assort-2-title">Naturální vína & biodynamika</h3>
+                <ul class="assort-list">
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-2-item1">Pét-nat, přírodní vína bez úprav</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-2-item2">Biodynamické cuvée od špičkových vinařů</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-2-item3">Archivní vína z let 2010–2020</span></li>
+                </ul>
+            </div>
+            <div class="card">
+                <i class="fas fa-cheese"></i>
+                <h3 data-i18n="assort-3-title">Delikatesy k vínu</h3>
+                <ul class="assort-list">
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-3-item1">Zrající sýry, lanýžové produkty</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-3-item2">Řecké olivy, sušená rajčata, chorizo</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n="assort-3-item3">Domácí paštiky, foie gras</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- GOOGLE MAPS SECTION -->
+    <section id="map-local" data-aos="fade-up">
+        <h2 data-i18n="map-title">📍 Najdete nás na Smíchově</h2>
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.9952462315027!2d14.399158!3d50.073162!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470b9566eb63d2a5%3A0x5d90a69daea77d07!2sDom%C3%A1c%C3%AD%20Vinoteka!5e0!3m2!1sen!2scz!4v1743770000000!5m2!1sen!2scz" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        <div style="text-align: center; margin-top: 8px;">
+            <p><i class="fas fa-map-pin" style="color:var(--primary);"></i> <strong data-i18n="address">Nad Vinným potokem 123, 150 00 Praha 5-Smíchov, Česko</strong></p>
+            <p style="margin-top: 6px;"><i class="fas fa-phone-alt"></i> <span data-i18n="phone">+420 777 193 872</span> &nbsp;&nbsp;|&nbsp;&nbsp; <i class="far fa-clock"></i> <span data-i18n="hours">út–čt 14–22, pá–so 14–24, ne–po zavřeno</span></p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-icon">🍷 🧀 🏡</div>
+        <p>© 2025 Domácí Vinotéka — <span data-i18n="footer-tag">víno a delikatesy z blízka i dálky</span></p>
+        <div class="footer-note" data-i18n="footer-note">Rodinný přístup, vášeň pro víno a místo, kde se cítíte jako doma. Těšíme se na vaši návštěvu.</div>
+    </footer>
+</div>
+
+<!-- Font Awesome & AOS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+    // MULTI-LANGUAGE DATABASE (CS, EN, DE, RU)
+    const translations = {
+        cs: {
+            badge: "🏡 rodinná vinotéka a bar",
+            "hero-tagline": "Moravská a zahraniční vína · Degustace · Pravidelná ochutnávky",
+            "btn-visit": "📍 NAVŠTÍVIT PROSTOR",
+            "temp-msg": "🍷 Otevřeno út–čt 14–22, pá–so 14–24 | Srdečné prostředí a skvělý výběr vín z malých vinařství",
+            "advantages-title": "✨ Proč Domácí Vinotéka",
+            "adv-1-title": "Unikátní výběr vín",
+            "adv-1-desc": "Přes 150 vzorků z moravských a českých sklepů, ale také francouzské, italské a rakouské speciality. Důraz na malá rodinná vinařství a autentické příběhy.",
+            "adv-2-title": "Domácí atmosféra",
+            "adv-2-desc": "Pohodlné posezení ve vinotéce, která působí jako u vás doma. Vždy vlídné přijetí a profesionální poradenství s výběrem vína.",
+            "adv-3-title": "Gurmánské zážitky",
+            "adv-3-desc": "Pravidelné degustační večery, párování vín se sýry, tapas a sezónními delikatesami. Vytvoříme večer, na který nezapomenete.",
+            "services-title": "🍇 Naše služby",
+            "service-1-title": "Degustace & kurzy",
+            "service-1-desc": "Individuální i skupinové degustace, tematické večery (např. Bordeaux vs Morava). Školy vína pro začátečníky i pokročilé.",
+            "service-2-title": "Prodej & dárkové balení",
+            "service-2-desc": "Možnost nákupu vína ihned k odběru nebo dárkové koše na míru. Odesíláme po celé ČR.",
+            "service-3-title": "Firemní akce",
+            "service-3-desc": "Prostory vinotéky lze pronajmout pro firemní afterparty, rauty a team building v duchu vína.",
+            "assort-title": "📦 Sortiment Domácí Vinotéky",
+            "assort-1-title": "Vinařské regiony",
+            "assort-1-item1": "Morava: Ryzlink, Veltlín, Frankovka",
+            "assort-1-item2": "Francie: Burgundsko, Bordeaux, Rhône",
+            "assort-1-item3": "Itálie & Španělsko: Barolo, Rioja, Chianti",
+            "assort-2-title": "Naturální vína & biodynamika",
+            "assort-2-item1": "Pét-nat, přírodní vína bez úprav",
+            "assort-2-item2": "Biodynamické cuvée od špičkových vinařů",
+            "assort-2-item3": "Archivní vína z let 2010–2020",
+            "assort-3-title": "Delikatesy k vínu",
+            "assort-3-item1": "Zrající sýry, lanýžové produkty",
+            "assort-3-item2": "Řecké olivy, sušená rajčata, chorizo",
+            "assort-3-item3": "Domácí paštiky, foie gras",
+            "map-title": "📍 Najdete nás na Smíchově",
+            address: "Nad Vinným potokem 123, 150 00 Praha 5-Smíchov, Česko",
+            phone: "+420 777 193 872",
+            hours: "út–čt 14–22, pá–so 14–24, ne–po zavřeno",
+            "footer-tag": "víno a delikatesy z blízka i dálky",
+            "footer-note": "Rodinný přístup, vášeň pro víno a místo, kde se cítíte jako doma. Těšíme se na vaši návštěvu."
+        },
+        en: {
+            badge: "🏡 family wine shop & bar",
+            "hero-tagline": "Moravian & international wines · Tastings · Regular events",
+            "btn-visit": "📍 VISIT US",
+            "temp-msg": "🍷 Open Tue–Thu 2–10 PM, Fri–Sat 2 PM–midnight | Warm atmosphere and great selection from small wineries",
+            "advantages-title": "✨ Why Domácí Vinotéka",
+            "adv-1-title": "Unique wine selection",
+            "adv-1-desc": "Over 150 samples from Moravian and Czech cellars, plus French, Italian and Austrian specialties. Focus on small family wineries and authentic stories.",
+            "adv-2-title": "Home-like atmosphere",
+            "adv-2-desc": "Comfortable seating that feels like home. Always a warm welcome and professional advice on wine selection.",
+            "adv-3-title": "Gourmet experiences",
+            "adv-3-desc": "Regular tasting evenings, wine & cheese pairing, tapas and seasonal delicacies. We create unforgettable evenings.",
+            "services-title": "🍇 Our services",
+            "service-1-title": "Tastings & courses",
+            "service-1-desc": "Private and group tastings, themed evenings (e.g. Bordeaux vs Moravia). Wine schools for beginners and advanced.",
+            "service-2-title": "Sales & gift packaging",
+            "service-2-desc": "Buy wine on the spot or custom gift baskets. Shipping within the Czech Republic.",
+            "service-3-title": "Corporate events",
+            "service-3-desc": "Rent the wine shop for afterparties, banquets and team building in the spirit of wine.",
+            "assort-title": "📦 Our assortment",
+            "assort-1-title": "Wine regions",
+            "assort-1-item1": "Moravia: Riesling, Grüner Veltliner, Blaufränkisch",
+            "assort-1-item2": "France: Burgundy, Bordeaux, Rhône",
+            "assort-1-item3": "Italy & Spain: Barolo, Rioja, Chianti",
+            "assort-2-title": "Natural wines & biodynamics",
+            "assort-2-item1": "Pét-nat, natural wines without additives",
+            "assort-2-item2": "Biodynamic cuvées from top winemakers",
+            "assort-2-item3": "Archive wines from 2010–2020",
+            "assort-3-title": "Delicacies for wine",
+            "assort-3-item1": "Aged cheeses, truffle products",
+            "assort-3-item2": "Greek olives, sun-dried tomatoes, chorizo",
+            "assort-3-item3": "Homemade pâtés, foie gras",
+            "map-title": "📍 Find us in Smíchov",
+            address: "Nad Vinným potokem 123, 150 00 Prague 5-Smíchov, Czech Republic",
+            phone: "+420 777 193 872",
+            hours: "Tue–Thu 2–10 PM, Fri–Sat 2 PM–12 AM, Sun–Mon closed",
+            "footer-tag": "wine & delicacies near and far",
+            "footer-note": "Family approach, passion for wine, and a place where you feel at home. We look forward to your visit."
+        },
+        de: {
+            badge: "🏡 Familien-Weinladen & Bar",
+            "hero-tagline": "Mährische & internationale Weine · Verkostungen · Regelmäßige Events",
+            "btn-visit": "📍 BESUCHEN SIE UNS",
+            "temp-msg": "🍷 Geöffnet Di–Do 14–22 Uhr, Fr–Sa 14–24 Uhr | Herzliche Atmosphäre und großartige Auswahl aus kleinen Weingütern",
+            "advantages-title": "✨ Warum Domácí Vinotéka",
+            "adv-1-title": "Einzigartige Weinauswahl",
+            "adv-1-desc": "Über 150 Proben aus mährischen und tschechischen Kellern sowie französische, italienische und österreichische Spezialitäten. Fokus auf kleine Familienweingüter.",
+            "adv-2-title": "Heimelige Atmosphäre",
+            "adv-2-desc": "Gemütliches Ambiente, das sich wie zu Hause anfühlt. Stets herzlicher Empfang und professionelle Beratung.",
+            "adv-3-title": "Genusserlebnisse",
+            "adv-3-desc": "Regelmäßige Verkostungsabende, Wein-Käse-Pairing, Tapas und saisonale Delikatessen. Wir schaffen unvergessliche Abende.",
+            "services-title": "🍇 Unsere Dienstleistungen",
+            "service-1-title": "Verkostungen & Kurse",
+            "service-1-desc": "Private und Gruppenverkostungen, Themenabende (z.B. Bordeaux vs. Mähren). Weinschulen für Anfänger und Fortgeschrittene.",
+            "service-2-title": "Verkauf & Geschenkverpackung",
+            "service-2-desc": "Kauf vor Ort oder individuelle Geschenkkörbe. Versand in ganz Tschechien.",
+            "service-3-title": "Firmenevents",
+            "service-3-desc": "Mieten Sie den Weinladen für Afterpartys, Bankette und Teambuilding im Zeichen des Weins.",
+            "assort-title": "📦 Unser Sortiment",
+            "assort-1-title": "Weinregionen",
+            "assort-1-item1": "Mähren: Riesling, Grüner Veltliner, Blaufränkisch",
+            "assort-1-item2": "Frankreich: Burgund, Bordeaux, Rhône",
+            "assort-1-item3": "Italien & Spanien: Barolo, Rioja, Chianti",
+            "assort-2-title": "Naturweine & Biodynamik",
+            "assort-2-item1": "Pét-nat, Naturweine ohne Zusätze",
+            "assort-2-item2": "Biodynamische Cuvées von Spitzenwinzern",
+            "assort-2-item3": "Archivweine von 2010–2020",
+            "assort-3-title": "Delikatessen zum Wein",
+            "assort-3-item1": "Gereifte Käse, Trüffelprodukte",
+            "assort-3-item2": "Griechische Oliven, getrocknete Tomaten, Chorizo",
+            "assort-3-item3": "Hausgemachte Pasteten, Foie Gras",
+            "map-title": "📍 Finden Sie uns in Smíchov",
+            address: "Nad Vinným potokem 123, 150 00 Prag 5-Smíchov, Tschechien",
+            phone: "+420 777 193 872",
+            hours: "Di–Do 14–22 Uhr, Fr–Sa 14–24 Uhr, So–Mo geschlossen",
+            "footer-tag": "Wein & Delikatessen aus nah und fern",
+            "footer-note": "Familienansatz, Leidenschaft für Wein und ein Ort, an dem Sie sich wie zu Hause fühlen. Wir freuen uns auf Ihren Besuch."
+        },
+        ru: {
+            badge: "🏡 семейный винный магазин & бар",
+            "hero-tagline": "Моравские и иностранные вина · Дегустации · Регулярные события",
+            "btn-visit": "📍 ПОСЕТИТЬ НАС",
+            "temp-msg": "🍷 Вт–Чт 14–22, Пт–Сб 14–24 | Душевная атмосфера и отличный выбор вин от малых хозяйств",
+            "advantages-title": "✨ Почему Domácí Vinotéka",
+            "adv-1-title": "Уникальный выбор вин",
+            "adv-1-desc": "Более 150 образцов из моравских и чешских погребов, а также французские, итальянские и австрийские специалитеты. Упор на малые семейные винодельни.",
+            "adv-2-title": "Домашняя атмосфера",
+            "adv-2-desc": "Уютная обстановка, как дома. Всегда радушный приём и профессиональная консультация по выбору вина.",
+            "adv-3-title": "Гурманские впечатления",
+            "adv-3-desc": "Регулярные дегустационные вечера, сочетание вина с сырами, тапас и сезонные деликатесы. Создадим незабываемый вечер.",
+            "services-title": "🍇 Наши услуги",
+            "service-1-title": "Дегустации и курсы",
+            "service-1-desc": "Индивидуальные и групповые дегустации, тематические вечера (например Бордо vs Моравия). Школы вина для начинающих и продвинутых.",
+            "service-2-title": "Продажа и подарочная упаковка",
+            "service-2-desc": "Покупка вина на месте или подарочные корзины. Отправка по всей Чехии.",
+            "service-3-title": "Корпоративные мероприятия",
+            "service-3-desc": "Аренда пространства для афтепати, банкетов и тимбилдинга в духе вина.",
+            "assort-title": "📦 Ассортимент",
+            "assort-1-title": "Винодельческие регионы",
+            "assort-1-item1": "Моравия: Рислинг, Грюнер Вельтлинер, Блауфранкиш",
+            "assort-1-item2": "Франция: Бургундия, Бордо, Рона",
+            "assort-1-item3": "Италия и Испания: Бароло, Риоха, Кьянти",
+            "assort-2-title": "Натуральные и биодинамические вина",
+            "assort-2-item1": "Пет-нат, натуральные вина без добавок",
+            "assort-2-item2": "Биодинамические кюве от топ-виноделов",
+            "assort-2-item3": "Архивные вина 2010–2020 гг.",
+            "assort-3-title": "Деликатесы к вину",
+            "assort-3-item1": "Выдержанные сыры, продукты с трюфелем",
+            "assort-3-item2": "Греческие оливки, вяленые томаты, чоризо",
+            "assort-3-item3": "Домашние паштеты, фуа-гра",
+            "map-title": "📍 Где нас найти в Смихове",
+            address: "Nad Vinným potokem 123, 150 00 Прага 5-Смихов, Чехия",
+            phone: "+420 777 193 872",
+            hours: "Вт–Чт 14–22, Пт–Сб 14–24, Вс–Пн выходной",
+            "footer-tag": "вино и деликатесы из ближних и дальних краёв",
+            "footer-note": "Семейный подход, страсть к вину и место, где вы чувствуете себя как дома. Ждём вас в гости."
+        }
+    };
+
+    let currentLang = 'cs';
+
+    function updateLanguage(lang) {
+        currentLang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[lang] && translations[lang][key]) {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = translations[lang][key];
+                } else {
+                    el.innerHTML = translations[lang][key];
+                }
+            }
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+        localStorage.setItem('domaci-lang', lang);
+    }
+
+    // language switcher
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => updateLanguage(btn.getAttribute('data-lang')));
+    });
+
+    // preloader, particles, AOS
+    window.addEventListener('load', () => {
+        const preloader = document.getElementById('preloader');
+        if (preloader) {
+            setTimeout(() => {
+                preloader.classList.add('hide');
+                setTimeout(() => preloader.style.display = 'none', 850);
+            }, 1900);
+        }
+        AOS.init({ duration: 800, once: true, offset: 40 });
+
+        // generate floating particles
+        const particlesContainer = document.getElementById('particlesContainer');
+        for (let i = 0; i < 70; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.floor(Math.random() * 8) + 3;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = Math.random() * 18 + 12 + 's';
+            particle.style.animationDelay = Math.random() * 14 + 's';
+            particle.style.opacity = Math.random() * 0.4;
+            particlesContainer.appendChild(particle);
+        }
+
+        const savedLang = localStorage.getItem('domaci-lang');
+        if (savedLang && translations[savedLang]) updateLanguage(savedLang);
+        else updateLanguage('cs');
+    });
+
+    // smooth scroll to map
+    document.querySelectorAll('a[href^="#map-local"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector('#map-local');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+</body>
+</html>
